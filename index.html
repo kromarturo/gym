@@ -818,18 +818,49 @@ EX.butterfly={name:"Corength Machine Butterfly",views:[{custom:bfFront,lab:"Fron
     {label:"Bounce & slam",lin:1,bf:{min:-15,max:80,shrug:0,drop:6,push:0,slam:1},cue:["Bouncing and slamming","Fast reps; the stack crashes down between reps.","3-second return and plates never touch down."],keys:[k({p:0},.6,"Fast"),k({p:1},.5,""),k({p:0},.1,"Slam",[],"CLANK")]}
   ]};
 
+/* ---------- Chest-leaning dip on the Strength Tower dip handles ---------- */
+(function(){
+  const WS=[150,130],WY=128;
+  const T={t:165,h:175,th:8,sh:-76,ft:-60,u:-10,f:-4,q:0,fl:0,shr:0},
+        B=m(T,{t:150,h:166,th:20,sh:-70,u:-85,f:20,q:1});
+  const frontV=(P,bad)=>{const q=P.q||0,fl=P.fl||0,sg=P.shr||0,te=1-.12*cl(q);
+    const shoY=WY-58+30*q,pose={wR:[181,WY],eR:1-.45*cl(q)+.45*fl*cl(q),ebR:[1,-.15],te,shrR:.9*sg,lR:3,kR:3,leR:.9,keR:.35};
+    return altFront(pose,{pin:[150,shoY+60*te+5*sg],pinJ:"hip"},bad,
+      G.floor()+G.ln([116,FY],[116,26],"machine",5,.55)+G.ln([184,FY],[184,26],"machine",5,.55)+G.ln([108,26],[192,26],"machine",6,.7),
+      J=>G.ci([J.wriL[0],WY+3],6,"machine")+G.ci([J.wriR[0],WY+3],6,"machine")+G.tx(150,246,"dip handles point toward you","dim",8))};
+  EX.dips={name:"Chest-Leaning Dip",views:[{v:"side",lab:"Side"},{alt:frontV,lab:"Front"}],pin:["wri",WS],
+    props:J=>G.floor()+G.ln([62,FY],[62,26],"machine",5,.55)+G.ln([54,26],[82,26],"machine",6,.7)+G.tx(62,16,"Strength Tower","dim",8),
+    over:J=>G.ln([62,WS[1]+4],[168,WS[1]+4],"machine",5),
+    setup:["Use the dip handles on your Strength Tower. Palms face in, thumbs wrapped around the handles.","Step or jump up to straight arms and push the shoulders down, away from your ears, before the first rep.","Bend the knees, cross the ankles behind you and tip the chest forward about 20–30°. That lean is what makes it a chest dip."],
+    move:["2–3 s down: bend the elbows and let them travel back and slightly out while the chest stays tipped forward. Breathe in.","Stop when the upper arms are about parallel to the floor, shoulders still down. No bounce.","1–2 s up: press through the heels of your hands to straight arms without snapping the elbows. Exhale."],
+    equip:"If you can't reach 6 clean reps yet, stretch a band from your kit across the two handles and rest your shins on it, or do slow 4–5 s lowering-only reps. If the front of the shoulder still complains after 2–3 weeks, swap dips for push-ups with your hands on dumbbell handles.",
+    avoid:["Sinking below parallel","Shrugging toward your ears","Staying bolt upright","Flaring the elbows straight out","Bouncing out of the bottom","Swinging the legs","Half reps"],
+    modes:[
+      {label:"Correct",ok:1,keys:[k(T,2.5,"Lower under control"),k(B,.5,"Upper arms parallel"),k(B,1.5,"Press up"),k(T,.5,"Arms straight, shoulders down")]},
+      {label:"Too deep",cue:["Sinking below parallel","The shoulders drop under the elbows, which strains the front of the shoulder.","Stop when the upper arms are about parallel to the floor."],
+        keys:[k(T,2.5,"Lowering"),k(m(B,{u:-118,f:34,t:146,q:1.45}),.5,"Too deep",["arm","arm2","sho"],"TOO DEEP"),k(m(B,{u:-118,f:34,t:146,q:1.45}),1.5,"",["sho"]),k(T,.5,"")]},
+      {label:"Shrugging",cue:["Shrugging toward the ears","The body sinks between the shoulders and the neck disappears.","Push the handles down and keep a long neck for the whole rep."],
+        keys:[k(m(T,{shr:.6}),2.5,"Lowering"),k(m(B,{shr:2.2}),.5,"Shoulders at ears",["sho"],"SHRUGGING"),k(m(B,{shr:2.2}),1.5,"",["sho"]),k(m(T,{shr:.6}),.5,"")]},
+      {label:"Too upright",cue:["Staying bolt upright","With a vertical torso and the legs under you it becomes a triceps dip; the chest does little.","Feet behind you, chest tipped forward 20–30°."],
+        keys:[k(m(T,{t:179,h:180,th:0,sh:-58,ft:-40}),2.5,"Lowering"),k(m(B,{t:177,h:180,th:2,sh:-58,ft:-40,u:-80,f:4}),.5,"No forward lean",["torso"],"TOO UPRIGHT"),k(m(B,{t:177,h:180,th:2,sh:-58,ft:-40,u:-80,f:4}),1.5,"",["torso"]),k(m(T,{t:179,h:180,th:0,sh:-58,ft:-40}),.5,"")]},
+      {label:"Elbows flared",cue:["Flaring the elbows straight out","From the front the elbows point sideways instead of back.","Let the elbows travel back and only slightly out."],
+        keys:[k(T,2.5,"Lowering"),k(m(B,{fl:1,ue:.55}),.5,"Elbows out",["arm","arm2"],"ELBOWS FLARED"),k(m(B,{fl:1,ue:.55}),1.5,"",["arm","arm2"]),k(T,.5,"")]},
+      {label:"Half reps",cue:["Shortened range","The elbows barely bend, so the chest never gets a stretch.","Lower until the upper arms are about parallel; use band help if you need it."],
+        keys:[k(T,1.2,"Lowering"),k(m(B,{t:162,h:172,th:10,u:-38,f:10,q:.4}),.4,"Too shallow",["arm","arm2"],"HALF REP"),k(m(B,{t:162,h:172,th:10,u:-38,f:10,q:.4}),1,"",["arm"]),k(T,.4,"")]}
+    ]};
+})();
+
 // ================= schedule =================
 const DAYS=[
- {id:"mon",short:"Mon",title:"Upper A: Chest Thickness, Back & Arms",time:"18:02–18:57 · 55 min",focus:"Thick pectorals, horizontal back, lateral delts and arms.",items:[
+ {id:"mon",short:"Mon",title:"Upper A: Chest Thickness, Back & Arms",time:"18:02–18:56 · 54 min",focus:"Thick pectorals, horizontal back, lateral delts and arms.",items:[
    {slot:"00:00–05:00",name:"Upper-body warm-up",subs:[["Band pull-aparts 1×12","pullapart"],["Scapular wall slides 1×8","wallslide"],["Scapular push-ups 1×8","scappush"],["Light DB bench 2 warm-up sets ×5","bench"]]},
-   {slot:"05:00–14:00",ex:"bench",rx:"3 × 6–10 · 120 s rest"},
-   {slot:"14:00–22:00",ex:"row",rx:"3 × 8–12 · 90 s rest"},
-   {slot:"22:00–30:00",ex:"pushup",rx:"3 × 8–15 · 75 s rest"},
-   {slot:"30:00–36:00",ex:"butterfly",rx:"2 × 10–15 · 75 s rest"},
-   {slot:"36:00–42:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest"},
-   {slot:"42:00–46:00",ex:"facepull",rx:"2 × 12–20 · 60 s rest"},
-   {slot:"46:00–53:00",name:"Biceps & triceps superset",sub:"2 rounds · 60 s rest after the pair",subs:[["A · DB biceps curl 2×8–12","curl"],["B · Overhead triceps 2×10–15","ohtri"]]},
-   {slot:"53:00–55:00",name:"Cooldown",sub:"Gentle standing + shoulder movement, relaxed breathing. No aggressive stretching of tired chest muscles."}]},
+   {slot:"05:00–14:00",ex:"bench",rx:"3 × 6–10 · 120 s rest · 15–20 band pull-aparts during each rest (start the timer first)"},
+   {slot:"14:00–24:00",ex:"row",rx:"4 × 8–12 · 90 s rest"},
+   {slot:"24:00–32:00",ex:"pushup",rx:"3 × 8–15 · 75 s rest"},
+   {slot:"32:00–38:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest · add a 4th set after 3–4 weeks"},
+   {slot:"38:00–42:00",ex:"facepull",rx:"2 × 12–20 · 60 s rest"},
+   {slot:"42:00–52:00",name:"Biceps & triceps superset",sub:"3 rounds · 60 s rest after the pair",subs:[["A · DB biceps curl 3×8–12","curl"],["B · Overhead triceps 3×10–15","ohtri"]]},
+   {slot:"52:00–54:00",name:"Cooldown",sub:"Gentle standing + shoulder movement, relaxed breathing. No aggressive stretching of tired chest muscles."}]},
  {id:"tue",short:"Tue",title:"Lower A: Posterior Chain & Six-Pack",time:"18:02–18:57 · 55 min",focus:"Hamstrings, glutes, lower-body strength and abs.",items:[
    {slot:"00:00–05:00",name:"Lower-body warm-up",subs:[["March in place 1 min","march"],["BW hip hinges 1×10","hinge"],["BW squats 1×10","bwsquat"],["Glute bridges 1×10","bridge"],["Light RDLs 1×6","rdl"]]},
    {slot:"05:00–16:00",ex:"rdl",rx:"3 × 6–10 · 120 s rest"},
@@ -841,10 +872,10 @@ const DAYS=[
    {slot:"52:00–55:00",name:"Cooldown",sub:"Gentle walking, easy hip and leg movement, relaxed breathing. No aggressive hamstring or spine stretching."}]},
  {id:"wed",short:"Wed",title:"Upper B: Chest Shape, Lat Width & Arms",time:"18:02–18:57 · 55 min",focus:"Chest development, lat width, lateral delts and arms.",items:[
    {slot:"00:00–05:00",name:"Upper-body warm-up",subs:[["Band pull-aparts 1×12","pullapart"],["Scapular wall slides 1×8","wallslide"],["Scapular push-ups 1×8","scappush"],["Light machine chest press 2×","press"]]},
-   {slot:"05:00–14:00",ex:"press",rx:"3 × 8–12 · 90 s rest · progress at 3 × 12 with ~2 reps in reserve"},
+   {slot:"05:00–14:00",ex:"press",rx:"3 × 8–12 · 90 s rest · progress at 3 × 12 with ~2 reps in reserve · 15–20 band pull-aparts during each rest (start the timer first)"},
    {slot:"14:00–24:00",ex:"pulldown",rx:"4 × 8–12 · 90 s rest"},
    {slot:"24:00–35:00",ex:"lowfly",rx:"3 × 10–15 per arm · 60 s after both arms"},
-   {slot:"35:00–41:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest"},
+   {slot:"35:00–41:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest · add a 4th set after 3–4 weeks"},
    {slot:"41:00–45:00",ex:"facepull",rx:"2 × 12–20 · 60 s rest"},
    {slot:"45:00–53:00",name:"Hammer curl & triceps superset",sub:"3 rounds · 60 s rest after the pair",subs:[["A · Hammer curl 3×10–15","hammer"],["B · Overhead triceps 3×10–15","ohtri"]]},
    {slot:"53:00–55:00",name:"Cooldown",sub:"Gentle standing and shoulder movement, relaxed breathing."}]},
@@ -854,14 +885,14 @@ const DAYS=[
    {slot:"06:00–10:00",ex:"doorway",rx:"2 × 30–45 s per side"},
    {slot:"10:00–13:00",ex:"bridge",rx:"2 × 12 · 30 s rest"},
    {slot:"13:00–15:00",ex:"deadbug",rx:"1 × 6–8 per side"}]},
- {id:"fri",short:"Fri",title:"Lower B: Quads, Lats & Hamstrings",time:"18:02–18:57 · 55 min",focus:"Quads and posterior chain, plus extra lat and back work.",items:[
-   {slot:"00:00–05:00",name:"Warm-up",subs:[["Band pull-aparts 1×12","pullapart"],["Wall slides 1×8","wallslide"],["BW squats 1×10","bwsquat"],["Light DB squats 1×8","squat"]]},
-   {slot:"05:00–15:00",ex:"squat",rx:"3 × 8–12 · 90–120 s rest"},
-   {slot:"15:00–25:00",ex:"lunge",rx:"2 × 8–12 per leg · 90 s after both legs"},
-   {slot:"25:00–35:00",ex:"pulldown",rx:"3 × 8–12 · 90–120 s rest"},
-   {slot:"35:00–42:00",ex:"row",rx:"2 × 8–15 · 90 s rest"},
-   {slot:"42:00–48:00",ex:"hamcurl",rx:"2 × 10–15 · 75 s rest"},
-   {slot:"48:00–53:00",ex:"calf",rx:"2 × 12–20 · 60 s rest"},
+ {id:"fri",short:"Fri",title:"Lower B: Quads, Lats & Chest",time:"18:02–18:57 · 55 min",focus:"Quads, extra lat and back work, plus a third chest session.",items:[
+   {slot:"00:00–05:00",name:"Warm-up",subs:[["Band pull-aparts 1×12","pullapart"],["Wall slides 1×8","wallslide"],["BW squats 1×10","bwsquat"],["Light DB squats 1×8","squat"],["Easy or band-assisted dips 1×5","dips"]]},
+   {slot:"05:00–12:00",ex:"dips",rx:"3 × 6–12 · 90 s rest · 15–20 band pull-aparts during each rest (start the timer first)"},
+   {slot:"12:00–22:00",ex:"squat",rx:"3 × 8–12 · 90–120 s rest"},
+   {slot:"22:00–32:00",ex:"lunge",rx:"2 × 8–12 per leg · 90 s after both legs"},
+   {slot:"32:00–40:00",ex:"pulldown",rx:"3 × 8–12 · 90–120 s rest"},
+   {slot:"40:00–47:00",ex:"row",rx:"2 × 8–15 · 90 s rest"},
+   {slot:"47:00–53:00",ex:"butterfly",rx:"2 × 10–15 · 75 s rest"},
    {slot:"53:00–55:00",name:"Cooldown",sub:"Gentle walking and easy lower-body movement. Don't force hamstring or hip stretches."}]},
  {id:"sat",short:"Sat",title:"Cardio & Six-Pack",time:"18:02–18:59 · 57 min",focus:"Aerobic fitness and ab hypertrophy.",items:[
    {slot:"00:00–42:00",ex:"tramp",rx:"42 min: 5 min easy, then moderate"},
