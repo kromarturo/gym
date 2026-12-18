@@ -880,9 +880,9 @@ EX.butterfly={name:"Corength Machine Butterfly",views:[{custom:bfFront,lab:"Fron
 
 // ================= schedule =================
 const DAYS=[
- {id:"mon",short:"Mon",title:"Upper A: Chest Thickness, Back & Arms",time:"18:02–18:56 · 54 min",focus:"Thick pectorals, horizontal back, lateral delts and arms.",items:[
+ {id:"mon",short:"Mon",title:"Upper A: Chest Thickness, Back & Arms",time:"18:02–18:56 · 54 min",focus:"Thick pectorals, horizontal back, lateral delts and arms. Effort: on the chest and arm exercises, take the last set to within 0–1 reps of failure with clean form; add load once every set reaches the top of its range.",items:[
    {slot:"00:00–05:00",name:"Upper-body warm-up",subs:[["Band pull-aparts 1×12","pullapart"],["Scapular wall slides 1×8","wallslide"],["Scapular push-ups 1×8","scappush"],["Light DB bench 2 warm-up sets ×5","bench"]]},
-   {slot:"05:00–14:00",ex:"bench",rx:"3 × 6–10 · 120 s rest · 15–20 band pull-aparts during each rest (start the timer first)"},
+   {slot:"05:00–14:00",ex:"bench",rx:"3 × 6–10 · 120 s rest · 15 band pull-aparts during each rest (start the timer first)"},
    {slot:"14:00–24:00",ex:"row",rx:"4 × 8–12 · 90 s rest"},
    {slot:"24:00–32:00",ex:"pushup",rx:"3 × 8–15 · 75 s rest"},
    {slot:"32:00–38:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest"},
@@ -898,9 +898,9 @@ const DAYS=[
    {slot:"39:00–46:00",ex:"revcrunch",rx:"3 × 10–15 · 60 s rest"},
    {slot:"46:00–52:00",ex:"bandcrunch",rx:"2 × 10–15 · 60 s rest"},
    {slot:"52:00–55:00",name:"Cooldown",sub:"Gentle walking, easy hip and leg movement, relaxed breathing. No aggressive hamstring or spine stretching."}]},
- {id:"wed",short:"Wed",title:"Upper B: Chest Shape, Lat Width & Arms",time:"18:02–18:57 · 55 min",focus:"Chest development, lat width, lateral delts and arms.",items:[
+ {id:"wed",short:"Wed",title:"Upper B: Chest Shape, Lat Width & Arms",time:"18:02–18:57 · 55 min",focus:"Chest development, lat width, lateral delts and arms. Effort: on the fly and the arm exercises, take the last set to within 0–1 reps of failure with clean form; the chest press keeps its own progress rule.",items:[
    {slot:"00:00–05:00",name:"Upper-body warm-up",subs:[["Band pull-aparts 1×12","pullapart"],["Scapular wall slides 1×8","wallslide"],["Scapular push-ups 1×8","scappush"],["Light machine chest press 2×","press"]]},
-   {slot:"05:00–14:00",ex:"press",rx:"3 × 8–12 · 90 s rest · progress at 3 × 12 with ~2 reps in reserve · 15–20 band pull-aparts during each rest (start the timer first)"},
+   {slot:"05:00–14:00",ex:"press",rx:"3 × 8–12 · 90 s rest · progress at 3 × 12 with ~2 reps in reserve · 15 band pull-aparts during each rest (start the timer first)"},
    {slot:"14:00–24:00",ex:"pulldown",rx:"4 × 8–12 · 90 s rest"},
    {slot:"24:00–35:00",ex:"lowfly",rx:"3 × 10–15 per arm · 60 s after both arms"},
    {slot:"35:00–41:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest"},
@@ -914,22 +914,22 @@ const DAYS=[
    {slot:"10:00–13:00",ex:"bridge",rx:"2 × 12 · 30 s rest"},
    {slot:"13:00–15:00",ex:"deadbug",rx:"1 × 6–8 per side"},
    {slot:"15:00–30:00",ex:"tramp",rx:"15 min easy · stepping or a light jog"}]},
- {id:"fri",short:"Fri",title:"Lower B: Quads, Lats & Chest",time:"18:02–18:57 · 55 min",focus:"Quads, extra lat and back work, plus a third chest session.",items:[
+ {id:"fri",short:"Fri",title:"Lower B: Quads, Lats & Chest",time:"18:02–18:57 · 55 min",focus:"Quads, extra lat and back work, plus a third chest session. Effort: take the last set of dips and butterfly to within 0–1 reps of failure with clean form.",items:[
    {slot:"00:00–05:00",name:"Warm-up",subs:[["Band pull-aparts 1×12","pullapart"],["Wall slides 1×8","wallslide"],["BW squats 1×10","bwsquat"],["Light DB squats 1×8","squat"],["Easy or band-assisted dips 1×5","dips"]]},
-   {slot:"05:00–12:00",ex:"dips",rx:"3 × 6–12 · 90 s rest · 15–20 band pull-aparts during each rest (start the timer first)"},
+   {slot:"05:00–12:00",ex:"dips",rx:"3 × 6–12 · 90 s rest · 15 band pull-aparts during each rest (start the timer first)"},
    {slot:"12:00–22:00",ex:"squat",rx:"3 × 8–12 · 90–120 s rest"},
    {slot:"22:00–32:00",ex:"lunge",rx:"2 × 8–12 per leg · 90 s after both legs"},
    {slot:"32:00–40:00",ex:"pulldown",rx:"3 × 8–12 · 90–120 s rest"},
    {slot:"40:00–47:00",ex:"row",rx:"2 × 8–15 · 90 s rest"},
    {slot:"47:00–53:00",ex:"butterfly",rx:"2 × 10–15 · 75 s rest"},
    {slot:"53:00–55:00",name:"Cooldown",sub:"Gentle walking and easy lower-body movement. Don't force hamstring or hip stretches."}]},
- {id:"sat",short:"Sat",title:"Shoulders, Arms, Six-Pack & Cardio",time:"18:02–18:59 · 57 min",focus:"A third day for lateral delts and arms, then abs and a shorter trampoline session.",items:[
+ {id:"sat",short:"Sat",title:"Shoulders, Arms, Six-Pack & Cardio",time:"18:02–18:57 · 55 min",focus:"A third day for lateral delts and arms, then abs and a shorter trampoline session. Effort: take the last set of curls and pushdowns to within 0–1 reps of failure. If the lifting runs long, shorten the trampoline, not the lifting.",items:[
    {slot:"00:00–06:00",ex:"lateral",rx:"1 light warm-up set of ~10, then 3 × 12–20 · 60 s rest"},
-   {slot:"06:00–14:00",name:"Biceps & triceps superset",sub:"2–3 rounds · 60 s rest after the pair · if your elbows ache, drop the pushdowns first",subs:[["A · DB biceps curl 2–3×8–12","curl"],["B · Cable triceps pushdown 2–3×10–15","pushdown"]]},
+   {slot:"06:00–14:00",name:"Biceps & triceps superset",sub:"2 rounds · 60 s rest after the pair · add a third round only after 4–6 weeks with happy elbows · if they ache, drop the pushdowns first",subs:[["A · DB biceps curl 2×8–12","curl"],["B · Cable triceps pushdown 2×10–15","pushdown"]]},
    {slot:"14:00–20:00",ex:"bandcrunch",rx:"3 × 10–15 · 60 s rest"},
    {slot:"20:00–26:00",ex:"revcrunch",rx:"3 × 10–15 · 60 s rest"},
-   {slot:"26:00–54:00",ex:"tramp",rx:"28 min: 5 min easy, then moderate"},
-   {slot:"54:00–57:00",name:"Cooldown",sub:"Gentle walking, relaxed belly breathing, easy trunk mobility."}]},
+   {slot:"26:00–52:00",ex:"tramp",rx:"26 min: 5 min easy, then moderate"},
+   {slot:"52:00–55:00",name:"Cooldown",sub:"Gentle walking, relaxed belly breathing, easy trunk mobility."}]},
  {id:"sun",short:"Sun",title:"Active Recovery & Posture",time:"18:02–18:17 · 15 min",focus:"The same posture work as Thursday, without the trampoline.",items:null},
  {id:"night",short:"Night",title:"Pre-Sleep Routine",time:"23:40–23:45 · every night",focus:"Five calm minutes before bed.",items:[
    {slot:"23:40–23:42",ex:"child",rx:"2 minutes"},
