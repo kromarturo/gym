@@ -770,7 +770,7 @@ const cl=x=>Math.max(0,Math.min(1,x));
   EX.tramp={name:"Mini-Trampoline Aerobic",views:[{v:"side",lab:"Side"}],pin:["hip",[150,128]],
     props:J=>G.floor()+`<ellipse cx="150" cy="221" rx="80" ry="6" fill="var(--machine)" opacity=".85"/>`+G.ln([80,222],[84,FY+3],"machine",4)+G.ln([220,222],[216,FY+3],"machine",4),
     setup:["Trampoline flat and stable with clear space around it, away from the bench and weights.","Start with low alternating steps in the middle of the mat."],
-    move:["0–5 min: build gradually from stepping to light jogging.","5–42 min: continuous moderate pace; breathing up but you can speak full sentences.","Land softly mid-foot; feet stay close to the mat."],
+    move:["First 5 min: build gradually from stepping to light jogging.","After that: hold a steady pace at the effort listed for the day; breathing up but you can speak full sentences.","Land softly mid-foot; feet stay close to the mat."],
     avoid:["Maximum-effort jumping","Uncontrolled bouncing","Exhausting intervals","Forcing nasal-only breathing","Continuing through dizziness, chest discomfort or unusual breathlessness"],
     modes:[
       {label:"Correct",ok:1,keys:[k(j1,.3,"Easy jog"),k(m(j1,{dy:-4}),.3,""),k(j2,.3,""),k(m(j2,{dy:-4}),.3,"")]},
@@ -850,6 +850,34 @@ EX.butterfly={name:"Corength Machine Butterfly",views:[{custom:bfFront,lab:"Fron
     ]};
 })();
 
+/* ---------- Cable triceps pushdown on the high pulley (lat bar or two D-handles) ---------- */
+(function(){
+  const PUL=[256,32];
+  const A={t:170,h:175,th:5,sh:-4,u:6,f:112,q:0,fl:0},B=m(A,{u:3,f:6,q:1});
+  const frontV=(P,bad)=>{const q=cl(P.q||0),fl=P.fl||0;
+    const pose={uR:4+30*fl,fR:-12-34*fl,feR:-.3+1.3*q,tl:0};
+    return altFront(pose,{pin:FRONT_PIN},bad,G.floor()+G.ci([150,12],5,"machine"),
+      J=>{const c=[150,(J.wriL[1]+J.wriR[1])/2];return G.ln([150,12],c,"dim",1.2)+G.ln(add(J.wriL,[-12,0]),add(J.wriR,[12,0]),"machine",5)})};
+  EX.pushdown={name:"Cable Triceps Pushdown",views:[{v:"side",lab:"Side"},{alt:frontV,lab:"Front"}],pin:["toe",[180,FY]],
+    props:J=>G.floor()+G.ln([262,FY],[262,24],"machine",6,.55)+G.ln([262,24],[214,24],"machine",6,.55)+G.re(224,170,34,8,"machine",.7,3)+G.re(238,178,6,FY-174,"machine",.6,1)+G.cable(PUL,J.wri),
+    over:J=>G.ci(J.wri,4.5,"machine"),
+    setup:["Clip the lat bar (or both D-handles) to the Home Gym 900 high pulley and check the clip is fully closed.","Start from your face-pull spot in front of the high pulley, then move half a step closer. Feet hip-width, knees soft, a slight forward lean from the hips.","The cable runs at an angle, which is fine. Overhand grip about shoulder-width, then pull the bar down until the elbows are pinned at your sides: that is the start position."],
+    move:["1–2 s down: straighten the elbows until the arms are fully straight and the bar reaches the thighs. Only the forearms move. Exhale.","Squeeze the triceps for a moment at the bottom.","2–3 s up: let the bar rise until the forearms are just above horizontal, elbows still at your sides."],
+    equip:"If the seat still gets in the way, loop a band over the Strength Tower pull-up bar (the same anchor as your band crunch) and do the pushdowns there. With the two D-handles, keep the palms facing each other and finish with the hands beside the thighs.",
+    avoid:["Elbows swinging forward and back","Leaning your body weight onto the bar","Flaring the elbows out","Stopping short of straight arms","Bending the wrists back","Letting the stack slam"],
+    modes:[
+      {label:"Correct",ok:1,keys:[k(A,1.5,"Press down"),k(B,.6,"Arms straight, squeeze"),k(B,2.3,"Return slowly"),k(A,.4,"Elbows stay at your sides")]},
+      {label:"Elbows swinging",cue:["Elbows swinging forward","The upper arms drift up on the way back and swing down to help, so the shoulders and lats do the work.","Pin the elbows to your ribs; only the forearms move."],
+        keys:[k(m(A,{u:42,f:128}),1.5,"Swinging down",["arm","arm2"],"ELBOWS SWINGING"),k(m(B,{u:-10,f:0}),.6,""),k(m(B,{u:-10,f:0}),2.3,"Elbows drift up"),k(m(A,{u:42,f:128}),.4,"",["arm","arm2"],"ELBOWS SWINGING")]},
+      {label:"Leaning on it",cue:["Leaning your weight onto the bar","The torso folds over the hands and body weight pushes the bar down.","Stay tall with a slight lean and use a lighter pin."],
+        keys:[k(A,1.5,"Pressing"),k(m(B,{t:150,h:146,u:14,f:8,c:6}),.6,"Body weight on the bar",["torso"],"LEANING ON IT"),k(m(B,{t:150,h:146,u:14,f:8,c:6}),2.3,"",["torso"]),k(A,.4,"")]},
+      {label:"Elbows flared",cue:["Flaring the elbows out","From the front the elbows point sideways and it turns into a chest press.","Keep the elbows brushing your ribs."],
+        keys:[k(m(A,{fl:.5}),1.5,"Pressing"),k(m(B,{fl:1,ue:.85,f:20}),.6,"Elbows out",["arm","arm2"],"ELBOWS FLARED"),k(m(B,{fl:1,ue:.85,f:20}),2.3,"",["arm","arm2"]),k(m(A,{fl:.5}),.4,"")]},
+      {label:"Half reps",cue:["Stopping short","The elbows never straighten, so the triceps miss the hardest part.","Finish every rep with straight arms; lower the pin if you can't."],
+        keys:[k(A,1,"Pressing"),k(m(B,{f:50,q:.55}),.4,"Not straight",["arm","arm2"],"HALF REP"),k(m(B,{f:50,q:.55}),1.2,"",["arm"]),k(A,.4,"")]}
+    ]};
+})();
+
 // ================= schedule =================
 const DAYS=[
  {id:"mon",short:"Mon",title:"Upper A: Chest Thickness, Back & Arms",time:"18:02–18:56 · 54 min",focus:"Thick pectorals, horizontal back, lateral delts and arms.",items:[
@@ -857,7 +885,7 @@ const DAYS=[
    {slot:"05:00–14:00",ex:"bench",rx:"3 × 6–10 · 120 s rest · 15–20 band pull-aparts during each rest (start the timer first)"},
    {slot:"14:00–24:00",ex:"row",rx:"4 × 8–12 · 90 s rest"},
    {slot:"24:00–32:00",ex:"pushup",rx:"3 × 8–15 · 75 s rest"},
-   {slot:"32:00–38:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest · add a 4th set after 3–4 weeks"},
+   {slot:"32:00–38:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest"},
    {slot:"38:00–42:00",ex:"facepull",rx:"2 × 12–20 · 60 s rest"},
    {slot:"42:00–52:00",name:"Biceps & triceps superset",sub:"3 rounds · 60 s rest after the pair",subs:[["A · DB biceps curl 3×8–12","curl"],["B · Overhead triceps 3×10–15","ohtri"]]},
    {slot:"52:00–54:00",name:"Cooldown",sub:"Gentle standing + shoulder movement, relaxed breathing. No aggressive stretching of tired chest muscles."}]},
@@ -875,16 +903,17 @@ const DAYS=[
    {slot:"05:00–14:00",ex:"press",rx:"3 × 8–12 · 90 s rest · progress at 3 × 12 with ~2 reps in reserve · 15–20 band pull-aparts during each rest (start the timer first)"},
    {slot:"14:00–24:00",ex:"pulldown",rx:"4 × 8–12 · 90 s rest"},
    {slot:"24:00–35:00",ex:"lowfly",rx:"3 × 10–15 per arm · 60 s after both arms"},
-   {slot:"35:00–41:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest · add a 4th set after 3–4 weeks"},
+   {slot:"35:00–41:00",ex:"lateral",rx:"3 × 12–20 · 60 s rest"},
    {slot:"41:00–45:00",ex:"facepull",rx:"2 × 12–20 · 60 s rest"},
    {slot:"45:00–53:00",name:"Hammer curl & triceps superset",sub:"3 rounds · 60 s rest after the pair",subs:[["A · Hammer curl 3×10–15","hammer"],["B · Overhead triceps 3×10–15","ohtri"]]},
    {slot:"53:00–55:00",name:"Cooldown",sub:"Gentle standing and shoulder movement, relaxed breathing."}]},
- {id:"thu",short:"Thu",title:"Active Recovery & Posture",time:"18:02–18:17 · 15 min",focus:"Neck, shoulder and upper-back movement, glute control and trunk stability.",items:[
+ {id:"thu",short:"Thu",title:"Posture & Easy Cardio",time:"18:02–18:32 · 30 min",focus:"Neck, shoulder and upper-back movement, glute control and trunk stability, then 15 easy minutes on the trampoline.",items:[
    {slot:"00:00–03:00",name:"Chin tucks & wall slides",subs:[["Chin tucks 2×8","chintuck"],["Wall slides 1×10","wallslide"]]},
    {slot:"03:00–06:00",ex:"thoracic",rx:"3 minutes"},
    {slot:"06:00–10:00",ex:"doorway",rx:"2 × 30–45 s per side"},
    {slot:"10:00–13:00",ex:"bridge",rx:"2 × 12 · 30 s rest"},
-   {slot:"13:00–15:00",ex:"deadbug",rx:"1 × 6–8 per side"}]},
+   {slot:"13:00–15:00",ex:"deadbug",rx:"1 × 6–8 per side"},
+   {slot:"15:00–30:00",ex:"tramp",rx:"15 min easy · stepping or a light jog"}]},
  {id:"fri",short:"Fri",title:"Lower B: Quads, Lats & Chest",time:"18:02–18:57 · 55 min",focus:"Quads, extra lat and back work, plus a third chest session.",items:[
    {slot:"00:00–05:00",name:"Warm-up",subs:[["Band pull-aparts 1×12","pullapart"],["Wall slides 1×8","wallslide"],["BW squats 1×10","bwsquat"],["Light DB squats 1×8","squat"],["Easy or band-assisted dips 1×5","dips"]]},
    {slot:"05:00–12:00",ex:"dips",rx:"3 × 6–12 · 90 s rest · 15–20 band pull-aparts during each rest (start the timer first)"},
@@ -894,18 +923,20 @@ const DAYS=[
    {slot:"40:00–47:00",ex:"row",rx:"2 × 8–15 · 90 s rest"},
    {slot:"47:00–53:00",ex:"butterfly",rx:"2 × 10–15 · 75 s rest"},
    {slot:"53:00–55:00",name:"Cooldown",sub:"Gentle walking and easy lower-body movement. Don't force hamstring or hip stretches."}]},
- {id:"sat",short:"Sat",title:"Cardio & Six-Pack",time:"18:02–18:59 · 57 min",focus:"Aerobic fitness and ab hypertrophy.",items:[
-   {slot:"00:00–42:00",ex:"tramp",rx:"42 min: 5 min easy, then moderate"},
-   {slot:"42:00–48:00",ex:"bandcrunch",rx:"3 × 10–15 · 60 s rest"},
-   {slot:"48:00–54:00",ex:"revcrunch",rx:"3 × 10–15 · 60 s rest"},
+ {id:"sat",short:"Sat",title:"Shoulders, Arms, Six-Pack & Cardio",time:"18:02–18:59 · 57 min",focus:"A third day for lateral delts and arms, then abs and a shorter trampoline session.",items:[
+   {slot:"00:00–06:00",ex:"lateral",rx:"1 light warm-up set of ~10, then 3 × 12–20 · 60 s rest"},
+   {slot:"06:00–14:00",name:"Biceps & triceps superset",sub:"2–3 rounds · 60 s rest after the pair · if your elbows ache, drop the pushdowns first",subs:[["A · DB biceps curl 2–3×8–12","curl"],["B · Cable triceps pushdown 2–3×10–15","pushdown"]]},
+   {slot:"14:00–20:00",ex:"bandcrunch",rx:"3 × 10–15 · 60 s rest"},
+   {slot:"20:00–26:00",ex:"revcrunch",rx:"3 × 10–15 · 60 s rest"},
+   {slot:"26:00–54:00",ex:"tramp",rx:"28 min: 5 min easy, then moderate"},
    {slot:"54:00–57:00",name:"Cooldown",sub:"Gentle walking, relaxed belly breathing, easy trunk mobility."}]},
- {id:"sun",short:"Sun",title:"Active Recovery & Posture",time:"18:02–18:17 · 15 min",focus:"Same as Thursday.",items:null},
+ {id:"sun",short:"Sun",title:"Active Recovery & Posture",time:"18:02–18:17 · 15 min",focus:"The same posture work as Thursday, without the trampoline.",items:null},
  {id:"night",short:"Night",title:"Pre-Sleep Routine",time:"23:40–23:45 · every night",focus:"Five calm minutes before bed.",items:[
    {slot:"23:40–23:42",ex:"child",rx:"2 minutes"},
    {slot:"23:42–23:43",ex:"doorway",rx:"30 s per side"},
    {slot:"23:43–23:45",ex:"catcow",rx:"2 minutes"}]}
 ];
-DAYS[6].items=DAYS[3].items;
+DAYS[6].items=DAYS[3].items.filter(i=>i.ex!=="tramp");
 
 // ================= player =================
 const $=id=>document.getElementById(id);
