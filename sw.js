@@ -1,5 +1,5 @@
 // Opens from the saved copy at once, whatever the signal, and looks for a newer one in the background.
-const C="gym-v31",F=["./","index.html","manifest.webmanifest","apple-touch-icon.png","icon-512.png","barlow-condensed-latin-700-normal.woff2"];
+const C="gym-v32",F=["./","index.html","manifest.webmanifest","apple-touch-icon.png","icon-512.png","barlow-condensed-latin-700-normal.woff2"];
 const bare=u=>u.split(/[?#]/)[0],own=new Set(F.map(f=>new URL(f,self.registration.scope).href)),page=[...own].slice(0,2);
 // Only a good answer from the app's own address is kept. Safari won't open a stored page that came through a redirect, so that mark is taken off.
 async function get(u,cache){
